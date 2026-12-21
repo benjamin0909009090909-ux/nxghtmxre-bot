@@ -1,0 +1,13 @@
+
+{
+  "name": "nxghtmxre-bot",
+  "version": "1.0.0",
+  "description": "NXGHTMXΛRE Twitch Bot",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "tmi.js": "^1.8.5"
+  }
+}
