@@ -1,22 +1,32 @@
 
-console.log("================================");
-console.log("      NXGHTMXΛRE BOT");
-console.log("      FORGED BELOW");
-console.log("================================");
+const tmi = require("tmi.js");
 
-const commands = {
-  "!hello": "Bienvenue sur le stream !",
-  "!bot": "Je suis NXGHTMXΛRE BOT.",
-  "!commands": "Commandes : !hello, !bot, !commands",
-  "!discord": "Retrouve notre communauté Discord !"
-};
+const client = new tmi.Client({
+  options: { debug: true },
+  identity: {
+    username: process.env.BOT_USERNAME,
+    password: process.env.BOT_TOKEN
+  },
+  channels: ["nxghtmxre_rl"]
+});
 
-function handleMessage(username, message) {
+client.connect()
+  .then(() => console.log("NXGHTMXΛRE BOT connecté !"))
+  .catch(console.error);
+
+client.on("message", (channel, tags, message, self) => {
+  if (self) return;
+
   const command = message.trim().toLowerCase();
 
-  if (commands[command]) {
-    console.log(`[NXGHTMXΛRE BOT] ${username} : ${commands[command]}`);
-  }
-}
+  const commands = {
+    "!hello": "Bienvenue sur le stream !",
+    "!bot": "Je suis NXGHTMXΛRE BOT.",
+    "!commands": "Commandes : !hello, !bot, !commands",
+    "!discord": "Retrouve notre communauté Discord !"
+  };
 
-console.log("Bot initialisé !");
+  if (commands[command]) {
+    client.say(channel, commands[command]);
+  }
+});
