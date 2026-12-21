@@ -1,5 +1,11 @@
-
+const http = require("http");
 const tmi = require("tmi.js");
+
+const server = http.createServer((req, res) => {
+  res.end("NXGHTMXRE BOT is running!");
+});
+
+server.listen(process.env.PORT || 3000);
 
 const client = new tmi.Client({
   options: { debug: true },
@@ -10,21 +16,19 @@ const client = new tmi.Client({
   channels: ["nxghtmxre_rl"]
 });
 
-client.connect()
-  .then(() => console.log("NXGHTMXΛRE BOT connecté !"))
-  .catch(console.error);
+client.connect();
 
 client.on("message", (channel, tags, message, self) => {
   if (self) return;
 
-  const command = message.trim().toLowerCase();
-
   const commands = {
     "!hello": "Bienvenue sur le stream !",
-    "!bot": "Je suis NXGHTMXΛRE BOT.",
+    "!bot": "Je suis NXGHTMXRE BOT.",
     "!commands": "Commandes : !hello, !bot, !commands",
     "!discord": "Retrouve notre communauté Discord !"
   };
+
+  const command = message.trim().toLowerCase();
 
   if (commands[command]) {
     client.say(channel, commands[command]);
