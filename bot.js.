@@ -1,0 +1,22 @@
+
+console.log("================================");
+console.log("      NXGHTMXΛRE BOT");
+console.log("      FORGED BELOW");
+console.log("================================");
+
+const commands = {
+  "!hello": "Bienvenue sur le stream !",
+  "!bot": "Je suis NXGHTMXΛRE BOT.",
+  "!commands": "Commandes : !hello, !bot, !commands",
+  "!discord": "Retrouve notre communauté Discord !"
+};
+
+function handleMessage(username, message) {
+  const command = message.trim().toLowerCase();
+
+  if (commands[command]) {
+    console.log(`[NXGHTMXΛRE BOT] ${username} : ${commands[command]}`);
+  }
+}
+
+console.log("Bot initialisé !");
